@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logística Sur - Movemos tu negocio al ritmo de hoy</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0a192f',
+                        accent: '#f59e0b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .bg-navy { background-color: #0a192f; }
+        .text-navy { color: #0a192f; }
+        .text-accent { color: #f59e0b; }
+        .bg-accent { background-color: #f59e0b; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 selection:bg-accent selection:text-navy overflow-x-hidden">
+
+    <!-- Header / Nav -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-navy rounded-lg flex items-center justify-center">
+                        <i data-lucide="truck" class="text-white w-6 h-6"></i>
+                    </div>
+                    <span class="text-2xl font-extrabold tracking-tighter text-navy uppercase">
+                        Logística<span class="text-accent">Sur</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#servicios" class="text-navy/80 hover:text-navy font-medium transition-colors">Servicios</a>
+                    <a href="#flota" class="text-navy/80 hover:text-navy font-medium transition-colors">Nuestra Flota</a>
+                    <a href="#contacto" class="text-navy/80 hover:text-navy font-medium transition-colors">Contacto</a>
+                    <button class="bg-accent hover:bg-accent/90 text-navy font-bold py-3 px-6 rounded-full transition-all transform hover:scale-105 shadow-lg shadow-accent/20">
+                        Cotizar Envío
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-navy p-2 focus:outline-none">
+                        <i data-lucide="menu" id="menu-icon" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 pb-6 px-4 absolute w-full left-0 top-20 shadow-xl">
+            <div class="flex flex-col space-y-4">
+                <a href="#servicios" class="mobile-link text-navy/80 hover:text-navy font-medium py-2">Servicios</a>
+                <a href="#flota" class="mobile-link text-navy/80 hover:text-navy font-medium py-2">Nuestra Flota</a>
+                <a href="#contacto" class="mobile-link text-navy/80 hover:text-navy font-medium py-2">Contacto</a>
+                <button class="bg-accent text-navy font-bold py-3 px-6 rounded-xl w-full">
+                    Cotizar Envío
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute top-0 right-0 -z-10 w-1/2 h-full bg-gray-50 rounded-l-[100px] hidden lg:block"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent font-semibold text-sm mb-6">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>Logística de Próxima Generación</span>
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold text-navy leading-[1.1] mb-6">
+                        Movemos tu negocio al <span class="text-accent italic">ritmo</span> de hoy
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-10 max-w-lg leading-relaxed">
+                        Soluciones de transporte y logística integral con rastreo satelital 24/7. Eficiencia, seguridad y puntualidad en cada kilómetro.
+                    </p>
+                    <div class="flex flex-col sm:row gap-4">
+                        <button class="bg-navy hover:bg-navy/90 text-white font-bold py-4 px-8 rounded-full text-lg transition-all transform hover:translate-y-[-2px] shadow-xl shadow-navy/20 flex items-center justify-center gap-2">
+                            Solicitar Presupuesto
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="relative fade-in">
+                    <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Camión Logística" class="w-full h-auto object-cover" referrerPolicy="no-referrer">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-accent rounded-full -z-10 blur-2xl opacity-40"></div>
+                    <div class="absolute bottom-10 -left-10 bg-white p-6 rounded-2xl shadow-xl hidden md:block z-20">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium">Estado del Envío</p>
+                                <p class="text-navy font-bold">En Tránsito - A Tiempo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-accent font-bold tracking-widest uppercase text-sm mb-3">Nuestros Servicios</h2>
+                <h3 class="text-4xl lg:text-5xl font-extrabold text-navy">Soluciones a tu Medida</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- FTL -->
+                <div class="p-8 rounded-3xl border border-gray-100 hover:border-accent/30 hover:shadow-2xl transition-all group fade-in">
+                    <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="truck" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-navy mb-4">Carga Completa (FTL)</h4>
+                    <p class="text-gray-600 leading-relaxed mb-6">Para grandes volúmenes y rutas nacionales. Optimizamos cada viaje para reducir costos.</p>
+                    <a href="#" class="inline-flex items-center text-navy font-bold hover:text-accent">
+                        Saber más <i data-lucide="chevron-right" class="ml-1 w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Last Mile -->
+                <div class="p-8 rounded-3xl border border-gray-100 hover:border-accent/30 hover:shadow-2xl transition-all group fade-in">
+                    <div class="w-16 h-16 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="package" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-navy mb-4">Última Milla</h4>
+                    <p class="text-gray-600 leading-relaxed mb-6">Entregas rápidas y seguras en centros urbanos con tecnología de ruteo inteligente.</p>
+                    <a href="#" class="inline-flex items-center text-navy font-bold hover:text-accent">
+                        Saber más <i data-lucide="chevron-right" class="ml-1 w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Cold Chain -->
+                <div class="p-8 rounded-3xl border border-gray-100 hover:border-accent/30 hover:shadow-2xl transition-all group fade-in">
+                    <div class="w-16 h-16 bg-cyan-50 text-cyan-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="thermometer-snowflake" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-navy mb-4">Cadena de Frío</h4>
+                    <p class="text-gray-600 leading-relaxed mb-6">Vehículos refrigerados de última generación para productos sensibles.</p>
+                    <a href="#" class="inline-flex items-center text-navy font-bold hover:text-accent">
+                        Saber más <i data-lucide="chevron-right" class="ml-1 w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-navy relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <div class="fade-in">
+                    <div class="text-accent mb-4 flex justify-center"><i data-lucide="users" class="w-8 h-8"></i></div>
+                    <div class="text-5xl font-black text-white mb-2">+500</div>
+                    <div class="text-blue-200 font-medium uppercase tracking-widest text-sm">Clientes Activos</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-accent mb-4 flex justify-center"><i data-lucide="clock" class="w-8 h-8"></i></div>
+                    <div class="text-5xl font-black text-white mb-2">99%</div>
+                    <div class="text-blue-200 font-medium uppercase tracking-widest text-sm">Entregas a Tiempo</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-accent mb-4 flex justify-center"><i data-lucide="leaf" class="w-8 h-8"></i></div>
+                    <div class="text-5xl font-black text-white mb-2">2025</div>
+                    <div class="text-blue-200 font-medium uppercase tracking-widest text-sm">Flota Ecológica</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[40px] shadow-2xl overflow-hidden grid lg:grid-cols-2 fade-in">
+                <!-- Info -->
+                <div class="p-12 lg:p-20 bg-navy text-white">
+                    <h2 class="text-4xl font-extrabold mb-8">¿Listo para optimizar tu logística?</h2>
+                    <p class="text-blue-100 text-lg mb-12">Nuestro equipo de expertos está listo para diseñar la solución perfecta para tu empresa.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="text-accent"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg">Dirección</p>
+                                <p class="text-blue-100">Avenida 44 y 131, La Plata, Buenos Aires</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="text-accent"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg">Email</p>
+                                <p class="text-blue-100">contacto@logisticasur.com.ar</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="text-accent"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg">Teléfono</p>
+                                <p class="text-blue-100">0800-555-RUTAS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="p-12 lg:p-20">
+                    <h3 class="text-3xl font-bold text-navy mb-8">Envíanos un mensaje</h3>
+                    <form class="space-y-6" onsubmit="event.preventDefault(); alert('Mensaje enviado con éxito');">
+                        <div>
+                            <label class="block text-sm font-bold text-navy mb-2">Nombre Completo</label>
+                            <input type="text" required class="w-full px-6 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:border-accent outline-none transition-all" placeholder="Ej: Juan Pérez">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-navy mb-2">Email</label>
+                            <input type="email" required class="w-full px-6 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:border-accent outline-none transition-all" placeholder="juan@empresa.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-navy mb-2">Mensaje</label>
+                            <textarea rows="4" required class="w-full px-6 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:border-accent outline-none transition-all resize-none" placeholder="¿En qué podemos ayudarte?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-navy font-black py-5 rounded-2xl text-lg shadow-xl shadow-accent/20 transition-all transform hover:scale-[1.02]">
+                            Enviar Consulta
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-navy rounded flex items-center justify-center">
+                        <i data-lucide="truck" class="text-white w-5 h-5"></i>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tighter text-navy uppercase">Logística<span class="text-accent">Sur</span></span>
+                </div>
+                <div class="text-gray-500 text-sm font-medium">
+                    © 2025 Logística Sur S.A. Todos los derechos reservados.
+                </div>
+                <div class="flex gap-6">
+                    <i data-lucide="facebook" class="w-5 h-5 text-navy/40 hover:text-navy cursor-pointer"></i>
+                    <i data-lucide="twitter" class="w-5 h-5 text-navy/40 hover:text-navy cursor-pointer"></i>
+                    <i data-lucide="instagram" class="w-5 h-5 text-navy/40 hover:text-navy cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                lucide.createIcons({
+                    icons: {
+                        x: document.getElementById('menu-icon')
+                    }
+                });
+                menuBtn.innerHTML = '<i data-lucide="x" class="w-8 h-8"></i>';
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i data-lucide="menu" class="w-8 h-8"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i data-lucide="menu" class="w-8 h-8"></i>';
+                lucide.createIcons();
+            });
+        });
+
+        // Scroll Animations (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
+
